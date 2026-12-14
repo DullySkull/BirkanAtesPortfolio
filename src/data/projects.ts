@@ -91,6 +91,7 @@ export const projectsData: Project[] = [
     engine: 'Unreal Engine 5',
     language: 'C++ & Blueprint',
     versionControl: 'Git (Fork)',
+    externalLink: 'https://store.steampowered.com/app/2303200/DarkSwarm/',
     internship: {
       company: 'Bitfire Games',
       role: 'Gameplay Programming Intern',

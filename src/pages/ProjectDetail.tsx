@@ -109,7 +109,7 @@ export const ProjectDetail: React.FC = () => {
           </Link>
           {project.externalLink && (
             <a href={project.externalLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white mb-4 ml-4 hover:text-muted-gold transition-colors font-bold uppercase text-sm bg-forest-green/80 px-3 py-1 rounded-sm backdrop-blur-sm">
-              <ExternalLink size={16} /> Play on Itch.io
+              <ExternalLink size={16} /> {project.externalLink.includes('steampowered') ? 'View on Steam' : 'Play on Itch.io'}
             </a>
           )}
           <h1 className="text-4xl md:text-6xl font-bold font-heading text-white drop-shadow-lg uppercase mb-2">{project.title}</h1>
