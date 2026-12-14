@@ -8,7 +8,15 @@ import ploraHeaderImg from '../assets/images/plora-header.png';
 import daggerboundImg from '../assets/images/daggerbound-new-2.webp';
 import comingSoonImg from '../assets/images/coming-soon.png';
 import rogueCardImg from '../assets/images/rogue-card-real.webp';
-import towerDefenceImg from '../assets/images/tower-defence-new.webp';
+import tdMainMenu from '../assets/images/td-main-menu.webp';
+import tdPcgMap from '../assets/images/td-pcg-map.webp';
+import tdBuildMenu from '../assets/images/td-build-menu.webp';
+import tdPlacementCheck from '../assets/images/td-placement-check.webp';
+import tdResources from '../assets/images/td-resources.webp';
+import tdBaseSoldiers from '../assets/images/td-base-soldiers.webp';
+import tdNightWave from '../assets/images/td-night-wave.webp';
+import tdAiCombat from '../assets/images/td-ai-combat.webp';
+import tdNightBattle from '../assets/images/td-night-battle.mp4';
 import queensRush1 from '../assets/images/queens-rush-1.png';
 import queensRush2 from '../assets/images/queens-rush-2.png';
 import queensRush3 from '../assets/images/queens-rush-3.png';
@@ -1295,6 +1303,185 @@ void AFoxAIController::StartTeleportDissolve()
     ]
   },
   {
+    id: 'tower-defence',
+    title: 'Tower Defence Project',
+    description: 'A resource management RTS tower defence game. Build up your base by day on a procedurally generated map, then hold the castle against monster waves every night.',
+    contributionSummary: 'Gameplay Programmer – Perlin noise grid PCG, building and resource systems, day/night waves, enemy and soldier AI',
+    image: tdPcgMap,
+    homeImage: tdBaseSoldiers,
+    time: '8 weeks',
+    engine: 'Unreal Engine 5.7',
+    language: 'C++',
+    versionControl: 'GitHub',
+    gallery: [tdMainMenu, tdBuildMenu, tdBaseSoldiers, tdNightWave],
+    video: tdNightBattle,
+    contributions: [
+      'PCG grid map with Perlin noise (water, mountains, forests)',
+      'Grid building system with placement rules and ghost preview',
+      'Resource economy with workers and production buildings',
+      'Day/night loop with scaling night waves',
+      'A* enemy pathfinding on the grid',
+      'Soldier AI with Behavior Tree tasks and target reservation'
+    ],
+    techOverview: 'Built in Unreal Engine 5.7 with C++. Every system runs on one 50×50 tile grid: the map is generated from Perlin noise, buildings snap to tiles and follow data-driven placement rules, enemies path across the same tiles with A*, and soldiers defend sectors around the castle. During the day you build and gather resources; at night a wave spawns from enemy camps and grows stronger each night.',
+    deepDives: [
+      {
+        title: 'PCG Grid Map with Perlin Noise',
+        content: 'The map is a 50×50 grid generated in passes: lakes, then mountains, then forests, each from its own Perlin noise layer with a scale and a threshold. Water and mountain tiles are blocked for movement, ground next to water is tagged as shore, and the castle and five enemy camps are placed with distance rules so camps spawn away from the castle and from each other. A seed drives the noise, so the same seed gives the same terrain. The generated tile data also feeds Unreal\'s PCG framework through a custom node that places the meshes.',
+        images: [tdPcgMap],
+        code: `void AGridManager::BuildMountains()
+{
+	// Build mountains with perlin noise
+	for (int32 y = 0; y < GridHeight; y++)
+	{
+		for (int32 x = 0; x < GridWidth; x++)
+		{
+			FGridTile& Tile = Tiles[Index(x, y)];
+			if (Tile.Type == EGridBlockType::Water) continue;
+
+			// Seed offset
+			const float Nx = (x + Seed * 0.01f) * MountainNoiseScale;
+			const float Ny = (y + Seed * 0.01f) * MountainNoiseScale;
+
+			const float N = FMath::PerlinNoise2D(FVector2D(Nx, Ny));
+			if (N >= MountainThreshold)
+			{
+				Tile.Type = EGridBlockType::Mountain;
+				Tile.Cost = 9999;
+			}
+		}
+	}
+}`
+      },
+      {
+        title: 'Grid Building System',
+        content: 'Players pick a building from the build bar and a ghost preview follows the cursor, green when the tile is valid and red when it is not, with a hint explaining why. Each building is a data asset with its footprint, cost and placement rules, such as tile types it can sit on or "must be near water". Buildings can be rotated, and removing one refunds its cost.',
+        images: [tdBuildMenu, tdPlacementCheck],
+        code: `bool AGridManager::ValidatePlacement(int32 Ax, int32 Ay, const UBuildingDefAsset* Asset, int32 RotationSteps90,
+                                     FIntPoint& OutSize, FString& OutReason) const
+{
+	OutReason = TEXT("");
+
+	if (!Asset)
+	{
+		OutReason = TEXT("No Building Asset");
+		return false;
+	}
+
+	if (Economy)
+	{
+		FResourceMissing Missing;
+		if (!Economy->CanAfford(Asset->BuildCost, Missing))
+		{
+			OutReason = FString::Printf(TEXT("Missing: %s"), *Missing.ToString());
+			return false;
+		}
+	}
+
+	const int32 Steps = Asset->bAllowRotation ? RotationSteps90 : 0;
+	OutSize = Asset->GetFootprintForRotation(Steps);
+
+	// Occupancy/type checks
+	if (!CanPlaceFootprint(Ax, Ay, OutSize)) return false;
+
+	// Tile tag rules (Ground/Water/Mountain/Forest/Shore)
+	if (!PassesTileRules(Ax, Ay, OutSize, Asset)) return false;
+
+	// Proximity rules (near water, near forest, far from mountain, etc.)
+	if (!PassesProximityRules(Ax, Ay, OutSize, Asset)) return false;
+
+	return true;
+}`
+      },
+      {
+        title: 'Resource Management',
+        content: 'The economy tracks wood, stone, food and steel, plus population. Production buildings need workers to run and add their output every second; a building without enough workers goes inactive. Build cards grey out when you cannot afford them, and the placement hint shows exactly how much of each resource is missing.',
+        images: [tdResources],
+        code: `void UEconomyComponent::ApplyProductionTick()
+{
+	RecalculateWorkerAndActivation();
+
+	FResourceCost Total;
+
+	for (auto& KV : PlacedResources)
+	{
+		const FPlacedResource& B = KV.Value;
+		if (!B.bActive) continue;
+
+		Total.Wood += B.ProductionPerSec.Wood;
+		Total.Stone += B.ProductionPerSec.Stone;
+		Total.Food += B.ProductionPerSec.Food;
+		Total.Steel += B.ProductionPerSec.Steel;
+	}
+
+	if (Total.Wood != 0 || Total.Stone != 0 || Total.Food != 0 || Total.Steel != 0)
+	{
+		Add(Total);
+	}
+	
+	BroadcastStockpileChanged();
+}`
+      },
+      {
+        title: 'Day/Night Loop & Waves',
+        content: 'A day phase gives time to build, then night starts automatically and a wave spawns, spread round-robin across the enemy camps. Each night the wave grows and enemies get more health and damage. The night ends when every enemy is dead, you win after surviving five nights, and losing the castle ends the run. Music changes with the phase and unlocks new tiers as nights pass.',
+        images: [tdNightWave],
+        code: `	int32 Spawned = 0;
+	for (int32 i = 0; i < WaveSize; i++)
+	{
+		AEnemyBase* Base = SpawnBases[i % SpawnBases.Num()];
+		if (!Base) continue;
+
+		AEnemyUnit* Enemy = Base->SpawnEnemy(GetWorld(), TargetLoc);
+		if (!Enemy) continue;
+
+		if (DefenseManager)
+		{
+			DefenseManager->ReportEnemySpawned(Enemy);
+		}
+
+		// Scale stats by night
+		const float HP = EnemyScaling.GetHealth(DNState->NightIndex);
+		const float DMG = EnemyScaling.GetDamage(DNState->NightIndex);
+
+		Enemy->InitScaledStats(HP, DMG, CastleActor, GridManager);
+		Enemy->OnEnemyDied.AddDynamic(this, &ADayNightLoopManager::HandleEnemyDied);
+
+		AliveEnemies.Add(Enemy);
+		Spawned++;
+	}`
+      },
+      {
+        title: 'Enemy & Soldier AI',
+        content: 'Enemies use my own A* on the grid, a 4-direction search with a Manhattan heuristic, aiming for the ring of tiles around the castle. If walls block every path, they attack the first wall or tower in their way instead. Soldiers come from barracks and use a Behavior Tree with tasks for getting an assignment, picking a target, moving and attacking. A defense manager splits the map into sectors around the castle and sends more soldiers where the threat is highest, and a reservation component caps how many soldiers can attack one enemy so they spread out instead of piling on.',
+        images: [tdAiCombat, tdBaseSoldiers],
+        code: `bool UTargetReservationComponent::TryReserve(AActor* Attacker)
+{
+	if (!Attacker) return false;
+
+	CleanupInvalid();
+
+	// Already reserved?
+	for (const auto& A : Attackers)
+	{
+		if (A.Get() == Attacker)
+		{
+			return true;
+		}
+	}
+
+	if (Attackers.Num() >= MaxAttackers)
+	{
+		return false;
+	}
+
+	Attackers.Add(Attacker);
+	return true;
+}`
+      }
+    ]
+  },
+  {
     id: 'plora',
     title: 'Plora',
     description: 'Plora is an endless-diver game where you pilot a repair drone to try to keep your spaceship-turned-submarine fueled and in good repair while you explore the depths of the ocean planet.',
@@ -2063,41 +2250,6 @@ transform.Translate(movement * speed * Time.deltaTime);`
       {
         title: 'Camera Prototyping (Camera Controller)',
         content: 'I created the initial camera controller to establish the game\'s top-down perspective. I iterated on angle and distance to find the sweet spot between visual clarity and atmosphere.'
-      }
-    ]
-  },
-  {
-    id: 'tower-defence',
-    title: 'Tower Defence Project',
-    description: 'A Resource Management RTS Tower Defence game where you build and defend against nightly monster attacks.',
-    contributionSummary: 'Gameplay Programmer – Grid PCG (Perlin noise), resource management, and systemic gameplay logic',
-    image: towerDefenceImg,
-    time: 'In Progress',
-    engine: 'Unreal Engine 5.7',
-    language: 'C++',
-    versionControl: 'GitHub',
-    contributions: [
-      'PCG Grid System with Perlin Noise',
-      'Grid-based Building System',
-      'Resource Management Mechanics',
-      'RTS Combat & Wave System'
-    ],
-    techOverview: 'Built in Unreal Engine 5.7 using C++. The project focuses on procedural generation, grid-based interaction, and RTS mechanics.',
-    deepDives: [
-      {
-        title: 'PCG Grid System',
-        content: 'I implemented a procedural grid system that uses Perlin noise to generate diverse terrain features, including water bodies and mountain ranges. This ensures that every map offers a unique strategic challenge.',
-        code: '// Code coming soon!'
-      },
-      {
-        title: 'Building System',
-        content: 'I designed a robust grid-based building system that allows players to select from a list of structures (walls, towers, resource collectors) and place them on valid grid tiles. The system handles collision checking and resource costs.',
-        code: '// Code coming soon!'
-      },
-      {
-        title: 'RTS & Resource Management',
-        content: 'The game combines Tower Defence with RTS elements. Players must manage resources during the day to build defenses, as they are attacked by waves of monsters every night. This cycle creates a compelling loop of expansion and defense.',
-        code: '// Code coming soon!'
       }
     ]
   },

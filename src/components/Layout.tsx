@@ -7,9 +7,9 @@ const projects = [
   { name: 'DarkSwarm', path: '/projects/darkswarm' },
   { name: 'Queens Rush', path: '/projects/queens-rush' },
   { name: 'Whisper of Seasons', path: '/projects/whisper-of-seasons' },
+  { name: 'Tower Defence', path: '/projects/tower-defence' },
   { name: 'Plora', path: '/projects/plora' },
   { name: 'Daggerbound', path: '/projects/daggerbound' },
-  { name: 'Tower Defence', path: '/projects/tower-defence' },
   { name: 'Rogue Card', path: '/projects/rogue-card' },
 ];
 

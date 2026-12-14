@@ -165,13 +165,26 @@ export const ProjectDetail: React.FC = () => {
                   Gameplay Video
                 </h2>
                 <div className="aspect-video w-full rounded-sm overflow-hidden border-4 border-dark-brown dark:border-soft-white shadow-lg">
-                  <iframe 
-                    src={project.video} 
-                    title={`${project.title} Gameplay`}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowFullScreen
-                  />
+                  {project.video.endsWith('.mp4') ? (
+                    <video
+                      src={project.video}
+                      aria-label={`${project.title} Gameplay`}
+                      className="w-full h-full object-cover bg-black"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      controls
+                    />
+                  ) : (
+                    <iframe
+                      src={project.video}
+                      title={`${project.title} Gameplay`}
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  )}
                 </div>
               </section>
             )}
