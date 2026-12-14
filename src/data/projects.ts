@@ -35,6 +35,7 @@ import daggerboundGallery3 from '../assets/images/daggerbound-gallery-3.png';
 import daggerboundGallery4 from '../assets/images/daggerbound-gallery-4.png';
 import daggerboundHeader from '../assets/images/daggerbound-header.png';
 import daggerboundHomeImg from '../assets/images/daggerbound-home.png';
+import darkswarmImg from '../assets/images/darkswarm-header.svg';
 
 export interface Project {
   id: string;
@@ -60,9 +61,148 @@ export interface Project {
   video?: string;
   contributionsGif?: string;
   contributionSummary?: string;
+  internship?: {
+    company: string;
+    role: string;
+    period: string;
+    note: string;
+  };
 }
 
 export const projectsData: Project[] = [
+  {
+    id: 'darkswarm',
+    title: 'DarkSwarm',
+    description: 'DarkSwarm is a co-op multiplayer shooter by Bitfire Games. I worked on it as a gameplay programming intern while the game went through its closed alpha milestones.',
+    contributionSummary: 'Gameplay Programming Intern at Bitfire Games – Aiming, revive and respawn, extraction, enemy special attacks, Steam invites',
+    image: darkswarmImg,
+    time: '7 months',
+    engine: 'Unreal Engine 5',
+    language: 'C++ & Blueprint',
+    versionControl: 'Git (Bitbucket)',
+    internship: {
+      company: 'Bitfire Games',
+      role: 'Gameplay Programming Intern',
+      period: 'May 2026 – December 2026',
+      note: 'This was my internship. I worked in a team of around 20 developers on a commercial game. The source code and unreleased content belong to the studio, so this page describes my work without showing code.'
+    },
+    contributions: [
+      'Aiming and aim assist',
+      'Death, bleed-out, revive and respawn',
+      'Extraction and dropship cinematics',
+      'Hero shot, result screen and skins',
+      'Enemy special attacks and stagger',
+      'Reactor Shield objective and level tools',
+      'Steam friend invites',
+      'Skill tree perks and player attributes (GAS)',
+      'Debug tools, console commands and editor tools',
+      '349 commits, about 27,300 lines of C++ added'
+    ],
+    techOverview: 'Built in Unreal Engine 5 with C++ for gameplay systems and Blueprints for content. Almost everything I built had to work in multiplayer, on both the host and the clients, and had to hold up when players joined late or left in the middle of a mission. I started with small bug fixes and the player bleed-out system, and over seven months moved on to larger features that I carried from first version to playtested result. I used the Gameplay Ability System, StateTree for enemy AI, subsystems and events to connect systems, and data assets so designers could tune the game without a programmer.',
+    deepDives: [
+      {
+        title: 'Aiming and Aim Assist',
+        content: `How the player character aims at the mouse cursor and at enemies. This was the system I changed most during the internship.
+
+• Refactored the aiming component into a cleaner structure after code review, and moved tunable values into a settings asset.
+• Added aim assist: snapping to a target inside a crowd, a smooth blend to the locked target, and no snapping when the player sweeps quickly across enemies.
+• Fixed edge cases that made aiming feel wrong: a dead zone so the character does not spin when the cursor is on top of it, aiming next to walls, aiming up and down ramps, and keeping the last aim when the mouse leaves the game window.
+• Made dual-wield (akimbo) weapons clamp their angles so they never cross each other, and pushed the weapon back with IK when the player stands against a wall.
+• Added a free-aim mode for weapons that should not lock on, where the aim height comes from the ground under the cursor and the height of the enemy there.
+• Used a gameplay tag from the dash and sprint abilities to make the character aim straight ahead during them, which stopped the weapons spinning.
+• Built a debug panel and a data gatherer that draw trace lines and targets, which made the tuning possible.`
+      },
+      {
+        title: 'Death, Bleed-out, Revive and Respawn',
+        content: `What happens when a player goes down, and every way they can come back.
+
+• Set up bleed-out as health layers driven by data assets, with pause and resume, and connected player death to the Gameplay Ability System.
+• Built respawning around a beacon, using a query to find valid spawn points, with a stand-up animation and health regeneration.
+• Added spectating while dead, kill planes, and respawning on the best valid navmesh location.
+• Handled the multiplayer rules: solo auto-revive, what happens when the last living player leaves, late joiners spawning in as dead players, and when the mission counts as failed.
+• Made dead and evacuated players invisible to enemies so they stop being targeted.`
+      },
+      {
+        title: 'Extraction and Dropship Cinematics',
+        content: `The start and the end of every mission: flying in, and getting out.
+
+• Wrote the extraction component and moved extraction logic out of the game state into it, with events on the event subsystem for other systems to listen to.
+• Built the dropship fly-in and fly-off sequences so they run correctly on the server and on every client, including blocking players from walking back into the ship.
+• Fixed a long list of extraction bugs found in the closed alpha: falling through the floor, reviving inside the ship, dashing during evacuation, and the ship leaving at the wrong time.`
+      },
+      {
+        title: 'Hero Shot, Result Screen and Skins',
+        content: `The squad line-up shown before a mission and on the result screen afterwards, with every player's character and weapon skins.
+
+• Built the character line-up component that places each player and loads their class, loadout and cosmetics.
+• Fixed characters appearing in a T-pose or without their skin: the line-up now loads the meshes, animation layers and skin presets in the background first, and the hero shot waits until that is finished.
+• Made weapon skins show on every machine by replicating only the skin ID and letting each machine load and apply the skin itself.
+• Moved the result screen characters to be spawned locally on each machine, with the host waiting until everyone has loaded.
+• Added black-screen transitions so players never see a half-loaded level or result screen.`
+      },
+      {
+        title: 'Enemy Special Attacks and Stagger',
+        content: `Three enemy types with their own signature attack (a tongue grab, a trap, and a charge that knocks players down), plus the stagger that lets players interrupt an enemy.
+
+• Started with a grab component for one enemy, then reworked it into a single trap component that both trapping enemy types share.
+• Moved the player side into the Gameplay Ability System as one "player trapped" ability, with a special attack component for the enemy side.
+• Made the server decide who is trapped so only one player can be caught at a time, while the caught player sees it immediately through local prediction.
+• Built the charge attack for the heavy enemy: a charge component, a knocked-down ability on the player, and the visual and sound effects.
+• Built the stagger system: a montage per status effect, set up per enemy type in data, and a disabled state in the StateTree where the enemy holds still until the stagger ends.
+• Gave each special attack its own StateTree with tasks and conditions, so the behaviour lives in the tree and not in C++ tick code.`
+      },
+      {
+        title: 'Reactor Shield Objective and Level Tools',
+        content: `A mission objective, plus the tools level designers use to place it.
+
+• Built the Reactor Shield objective: cables that break, radiation cores, a battery "chaos mode", world icons and a progress widget on the HUD.
+• Wrote a reusable cable-snap component and spline tool so designers can lay cables and mark where they break.
+• Built a lever-operated cannon with a charge and release step, and a projectile launcher with a visible trajectory.`
+      },
+      {
+        title: 'Steam Friend Invites',
+        content: `Inviting friends and joining their game through Steam.
+
+• Built the friend invite subsystem: sending and accepting invites, and an in-game popup for invites to a private game.
+• Handled private lobbies with passwords, and launching the game from a Steam invite when it is not running yet.
+• Tested and fixed it over several builds on Steam, since this cannot be tested fully inside the editor.`
+      },
+      {
+        title: 'Skill Tree Perks and Player Attributes',
+        content: `The gameplay side of the skill tree: making the perks a player buys for their class actually change how the character plays.
+
+• Merged the two player attribute sets into one and added a Gameplay Ability System attribute for every stat the skill tree can change.
+• Extended the perk modifications component so each perk, defined as a data asset, either adds to a stat or multiplies it, and all of a player's perks are applied to the ability system as one gameplay effect.
+• Connected the perks to the systems they affect: shield, ammo reserve, revive time and auto-revives, bleed-out time, stamina, hacking and repair speed, and damage taken from enemy projectiles.
+• Added a debug panel that shows the live values and a console command that hands out perk points, so each perk could be tested quickly.`
+      },
+      {
+        title: 'Other Areas I Contributed To',
+        content: `Systems owned by other programmers where I added features, fixed bugs or helped with integration.
+
+• Enemy AI: StateTree tasks for ranged attacks and relocating, the alert and hearing component, and spawners that hatch enemies from pools and eggs.
+• Procedural map generation: an add-on modifier system, end caps that reserve space, weighted sub-biomes, and logs that explain why a tile was rejected.
+• Weapons, projectiles and damage: point-blank damage, tracers that stop where their pierce runs out, and server validation of client-reported hits.
+• Environmental hazards: damage-over-time areas such as acid pools, decals and cracks.
+• Loading screens and level travel: fades that stay in sync between server and clients.
+• HUD and UI: revive and bleed-out UI, the extraction timer, objective widgets and world icons.
+• Analytics and bug reporting: a heartbeat event, and player state and loadout attached to bug reports.
+• Debug console and editor tools: commands to spawn enemies and respawn players, and a tool that syncs balancing data from Google Sheets into data assets.`
+      },
+      {
+        title: 'What I Learned',
+        content: `• The Unreal Engine 5 pipeline: how C++ and Blueprints, the gameplay framework, data assets, level instances and animation Blueprints fit together, and testing packaged builds on Steam instead of only in the editor.
+• Gameplay Ability System (GAS): abilities, attribute sets and gameplay tags for real features, and when a plain component is the simpler choice.
+• Advanced C++ and code structure: one responsibility per class, components and interfaces instead of deep inheritance, and refactoring classes that grew too large. Code review taught me most of this.
+• Subsystems and events used the right way: shared logic in the correct kind of subsystem, and systems connected through events so they do not depend on each other directly.
+• Multiplayer and replication: what runs only on the server, what is replicated and what is predicted locally, with late joiners and disconnects in mind from the start.
+• Asset loading and preloading: hard and soft references, loading assets in the background before they are needed, and sending only an ID over the network so each machine loads the asset itself.
+• Data-driven design: tunable values in data assets and gameplay tags so designers can balance the game without a programmer.
+• Game feel comes from iteration: aiming took dozens of small passes based on playtest feedback, and debug drawing made each pass quick.
+• Working in a studio team: feature branches, pull requests, code review, a TeamCity build server, and building tools that save designers time.`
+      }
+    ]
+  },
   {
     id: 'queens-rush',
     title: 'Queens Rush',

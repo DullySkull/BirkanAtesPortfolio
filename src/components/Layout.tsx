@@ -4,6 +4,7 @@ import { Menu, X, Linkedin, Github, Mail, ChevronDown, Gamepad2 } from 'lucide-r
 import { ThemeToggle } from './ThemeToggle';
 
 const projects = [
+  { name: 'DarkSwarm', path: '/projects/darkswarm' },
   { name: 'Queens Rush', path: '/projects/queens-rush' },
   { name: 'Whisper of Seasons', path: '/projects/whisper-of-seasons' },
   { name: 'Plora', path: '/projects/plora' },

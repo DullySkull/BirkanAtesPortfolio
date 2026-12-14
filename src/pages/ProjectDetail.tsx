@@ -192,6 +192,17 @@ export const ProjectDetail: React.FC = () => {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="bg-parchment dark:bg-midnight-blue border-4 border-dark-brown dark:border-soft-white p-6 rounded-sm sticky top-24">
+              {project.internship && (
+                <div className="mb-8 p-4 bg-black/5 dark:bg-white/5 border-l-4 border-forest-green dark:border-moonlight-blue rounded-sm">
+                  <h3 className="text-xl font-bold font-heading mb-3 uppercase text-dark-brown dark:text-soft-white">
+                    Internship
+                  </h3>
+                  <p className="text-sm font-bold">{project.internship.role}</p>
+                  <p className="text-sm font-bold text-forest-green dark:text-moonlight-blue">{project.internship.company}</p>
+                  <p className="text-xs font-bold uppercase tracking-wide opacity-80 mt-1 mb-3">{project.internship.period}</p>
+                  <p className="text-sm opacity-90">{project.internship.note}</p>
+                </div>
+              )}
               <h3 className="text-xl font-bold font-heading mb-6 uppercase text-dark-brown dark:text-soft-white border-b-2 border-dark-brown/20 dark:border-soft-white/20 pb-2">
                 Key Contributions
               </h3>
