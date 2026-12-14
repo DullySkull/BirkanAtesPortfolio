@@ -1,7 +1,7 @@
 import React from 'react';
 import { SkillIcon } from '../components/SkillIcon';
 import { Code, Terminal, Cpu, Database, Layers, PenTool, Gamepad as GamepadIcon, Brain as BrainIcon, Dices as DiceIcon, GitBranch as GitBranchIcon } from 'lucide-react';
-import profileAboutNew from '../assets/images/profile-about-new.jpg';
+import profileAboutNew from '../assets/images/profile-about-new.webp';
 import unityLogo from '../assets/images/skills/unity-logo.png';
 import unrealLogo from '../assets/images/skills/unreal-logo.png';
 import cppLogo from '../assets/images/skills/cpp-logo.png';
@@ -19,7 +19,7 @@ export const About: React.FC = () => {
         <div className="flex flex-col md:flex-row gap-12 items-start">
           {/* Text Content */}
           <div className="md:w-2/3 space-y-6 text-lg opacity-90 leading-relaxed">
-            <p className="font-bold text-xl">Hi! I’m Birkan Ates, a second-year Game Programmer at Futuregames.</p>
+            <p className="font-bold text-xl">Hi! I’m Birkan Ates, a game programmer and Futuregames graduate.</p>
             
             <p>
               I work on <strong>gameplay systems</strong>, especially AI behaviours, procedural content generation and gameplay tools. I like building systems that designers can tune and extend without needing a programmer.
@@ -31,7 +31,7 @@ export const About: React.FC = () => {
                 I mainly work in <strong>Unreal Engine with C++</strong>, where I build:
               </p>
               <ul className="list-disc list-inside space-y-1 ml-2">
-                <li>AI behaviour systems (Behavior Trees, state machines, decision logic)</li>
+                <li>AI behaviour systems (StateTree, state machines, decision logic)</li>
                 <li>Pathfinding and navigation solutions</li>
                 <li>Procedural generation tools and systems</li>
                 <li>Core gameplay mechanics and supporting tools</li>
@@ -110,7 +110,7 @@ export const About: React.FC = () => {
             </div>
             <div>
               <h3 className="text-xl font-bold uppercase mb-2">AI Systems</h3>
-              <p className="opacity-80">NPC and enemy behaviour built with Behavior Trees, GOAP and state machines.</p>
+              <p className="opacity-80">NPC and enemy behaviour built with StateTree, GOAP and state machines.</p>
             </div>
           </div>
 

@@ -220,10 +220,15 @@ export const ProjectDetail: React.FC = () => {
               
               {project.contributionsGif && (
                 <div className="mt-6 rounded-sm overflow-hidden border-2 border-dark-brown dark:border-soft-white shadow-md">
-                  <img 
-                    src={project.contributionsGif} 
-                    alt={`${project.title} Contributions Showcase`} 
+                  {/* Clip plays like a GIF but is far smaller */}
+                  <video
+                    src={project.contributionsGif}
+                    aria-label={`${project.title} Contributions Showcase`}
                     className="w-full h-auto object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
                   />
                 </div>
               )}

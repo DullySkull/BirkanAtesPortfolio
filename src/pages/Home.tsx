@@ -5,8 +5,8 @@ import { ProjectCard } from '../components/ProjectCard';
 import { projectsData } from '../data/projects';
 
 // Import images
-import bgDay from '../assets/images/bg-day.png';
-import bgNight from '../assets/images/bg-night.png';
+import bgDay from '../assets/images/bg-day.webp';
+import bgNight from '../assets/images/bg-night.webp';
 import profilePic from '../assets/images/profile-pic.jpg';
 import cvFile from '../assets/documents/Birkans_CV.pdf';
 
@@ -41,7 +41,7 @@ export const Home: React.FC = () => {
                 a co-op shooter on Steam. I built aiming, revive and respawn, extraction, enemy special attacks and Steam invites in Unreal Engine 5 and C++.
               </p>
               <p>
-                I study game programming at Futuregames and focus on AI behaviours, procedural systems and gameplay tools.
+                I graduated in game programming from Futuregames and focus on AI behaviours, procedural systems and gameplay tools.
               </p>
             </div>
 
