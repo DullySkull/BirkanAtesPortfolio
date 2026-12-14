@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Download, Layers } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { projectsData } from '../data/projects';
@@ -36,12 +35,13 @@ export const Home: React.FC = () => {
             </h2>
             <div className="text-base md:text-lg mb-10 font-medium opacity-90 max-w-xl space-y-4">
               <p>
-                I spent eight months as a gameplay programming intern at Bitfire Games on{' '}
-                <Link to="/projects/darkswarm" className="font-bold underline underline-offset-4 decoration-2 hover:text-muted-gold dark:hover:text-desaturated-purple">DarkSwarm</Link>,
-                a co-op shooter on Steam. I built aiming, revive and respawn, extraction, enemy special attacks and Steam invites in Unreal Engine 5 and C++.
+                <strong>Gameplay Programmer specializing in Unreal Engine (C++)</strong>
               </p>
               <p>
-                I graduated in game programming from Futuregames and focus on AI behaviours, procedural systems and gameplay tools.
+                I focus on <strong>AI behaviors, procedural systems, and gameplay mechanics.</strong>
+              </p>
+              <p>
+                Futuregames graduate, now working freelance. I help studios and indie teams build gameplay systems in Unreal and C++.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export const Home: React.FC = () => {
           </div>
 
           <div className="md:w-1/3 flex justify-center">
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border-4 border-dark-brown dark:border-soft-white shadow-2xl">
+            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border-4 border-dark-brown dark:border-soft-white shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
               <img src={profilePic} alt="Birkan Ates" className="w-full h-full object-cover" />
             </div>
           </div>

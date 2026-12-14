@@ -43,6 +43,21 @@ import daggerboundGallery3 from '../assets/images/daggerbound-gallery-3.webp';
 import daggerboundGallery4 from '../assets/images/daggerbound-gallery-4.webp';
 import daggerboundHeader from '../assets/images/daggerbound-header.webp';
 import daggerboundHomeImg from '../assets/images/daggerbound-home.webp';
+import cbApproach from '../assets/images/cb-approach.webp';
+import cbOrbit from '../assets/images/cb-orbit.webp';
+import cbDowntown from '../assets/images/cb-downtown.webp';
+import cbIsland from '../assets/images/cb-island.webp';
+import cbCinematic from '../assets/images/cb-cinematic.mp4';
+import coopHero from '../assets/images/coop-hero.webp';
+import coopHeader from '../assets/images/coop-header.webp';
+import coopPainted from '../assets/images/coop-painted.webp';
+import coopShowcase from '../assets/images/coop-showcase.webp';
+import coopRecipes from '../assets/images/coop-recipes.webp';
+import coopSettlement from '../assets/images/coop-settlement.webp';
+import coopStreet from '../assets/images/coop-street.webp';
+import oaWeekOver from '../assets/images/oa-week-over.webp';
+import oaAttic from '../assets/images/oa-attic.webp';
+import oaDailyBox from '../assets/images/oa-daily-box.webp';
 // Official DarkSwarm store images, served from Steam (app 2303200).
 const darkswarmSteam = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2303200';
 const darkswarmScreenshot = (id: string) => `${darkswarmSteam}/${id}/ss_${id}.1920x1080.jpg`;
@@ -1482,6 +1497,138 @@ void AFoxAIController::StartTeleportDissolve()
     ]
   },
   {
+    id: 'city-builder',
+    title: 'Procedural City Generator',
+    description: 'My graduation project at Futuregames: a one-click procedural city generator for Unreal Engine 5. From a single seed it builds a whole island city with curving streets, districts, buildings, parks, and lanes for AI traffic and crowds.',
+    contributionSummary: 'Solo graduation project – Voronoi city layout, street graph, lot subdivision, Mass AI traffic and crowd lanes, rendering performance',
+    image: cbApproach,
+    homeImage: cbOrbit,
+    time: '10 weeks',
+    engine: 'Unreal Engine 5.7',
+    language: 'C++',
+    versionControl: 'GitHub',
+    gallery: [cbOrbit, cbDowntown, cbIsland, cbApproach],
+    video: cbCinematic,
+    contributions: [
+      'Flow-field Voronoi street layout with a dense downtown',
+      'Street graph with road thinning that keeps the network connected',
+      'Curved roads and intersections with ZoneGraph lanes for Mass AI traffic and crowds',
+      'Recursive lot subdivision into modular buildings',
+      'Instancing, culling and Lumen proxies for performance'
+    ],
+    techOverview: 'My graduation project at Futuregames, an editor tool written in C++. I built it in Unreal Engine 5.7 and later upgraded it to 5.8, where I added the PCG and Mass AI updates and performance work. A level designer sets layout parameters such as flow direction, downtown density, road thinning and building styles, then presses Generate City. The generator builds the blocks, roads, sidewalks, buildings and parks, and emits ZoneGraph lanes so Mass AI cars and pedestrians can use the city. An earlier version used wave function collapse for the roads; I replaced it with this Voronoi approach because it gave more natural layouts. The building meshes come from Epic\'s sample content and asset packs; the layout, generation and AI integration are my code.',
+    deepDives: [
+      {
+        title: 'Flow-field Voronoi Layout',
+        content: 'Block centres are placed along the streamlines of a smooth, curving direction field, so blocks stretch along the flow and streets follow it, like a city shaped by a river or coastline. Extra points near the centre make a denser downtown. The points become Voronoi cells, optionally relaxed, and a noisy radial cut gives the city an organic outline.',
+        images: [cbApproach],
+        code: `// Tensor-field style: sites are dropped along streamlines of a smooth, curving direction field, so blocks stretch
+// along the flow and streets follow it (like a city shaped by a river or coastline).
+const double F1 = Rand.FRandRange(0.0f, UE_TWO_PI), F2 = Rand.FRandRange(0.0f, UE_TWO_PI), F3 = Rand.FRandRange(0.0f, UE_TWO_PI);
+auto FlowAngle = [&](const FVector2d& P)
+{
+	const double L = FMath::Max(1000.0, (double)FlowScale);
+	return FMath::DegreesToRadians(FlowDirection) + FlowCurl * FlowStrength *
+		(FMath::Sin(P.X / L + F1) * FMath::Cos(P.Y / L * 0.8 + F2) + 0.5 * FMath::Sin((P.X - P.Y) / (0.6 * L) + F3));
+};
+auto TooClose = [&Sites](const FVector2d& P, double MinDistance)
+{
+	for (const FVector2d& S : Sites)
+	{
+		if (FVector2d::DistSquared(S, P) < MinDistance * MinDistance)
+		{
+			return true;
+		}
+	}
+	return false;
+};`
+      },
+      {
+        title: 'Street Graph & Road Thinning',
+        content: 'Cell corners are welded into a graph of streets. In the outskirts, streets are removed using noise so the blocks merge into larger plots. A random spanning tree is kept so the network always stays connected, and a degree check prevents dead ends.',
+        images: [cbIsland],
+        code: `const double N1 = Rand.FRandRange(0.0f, UE_TWO_PI), N2 = Rand.FRandRange(0.0f, UE_TWO_PI);
+const double NoiseScale = BlockSize * 3.0;
+for (const FIntPoint& Edge : EdgeList)
+{
+	if (SpanningTree.Contains(Edge) || Degree[Edge.X] <= 2 || Degree[Edge.Y] <= 2)
+	{
+		continue;
+	}
+	const FVector2d Mid = (Nodes[Edge.X] + Nodes[Edge.Y]) * 0.5;
+	const double Outskirts = FMath::SmoothStep((double)ThinningInnerRadius, 1.0, Mid.Size() / CityRadius); // 0 downtown, 1 at the edge
+	const double Noise = 0.5 + 0.5 * FMath::Sin(Mid.X / NoiseScale + N1) * FMath::Cos(Mid.Y / NoiseScale + N2);
+	if (Rand.FRand() < RoadThinning * Outskirts * (0.4 + 1.2 * Noise))
+	{
+		Edges.Remove(Edge);
+		--Degree[Edge.X];
+		--Degree[Edge.Y];
+	}
+}`
+      },
+      {
+        title: 'Roads, Intersections & Mass AI',
+        content: 'Each street is a curved road tiled with a road mesh. For every street the generator adds one ZoneGraph lane for cars and two for pedestrians on the sidewalks. Intersections become ZoneGraph polygons, with traffic lights where three or more streets meet, and parks get looping walking paths with benches. Epic\'s Traffic plugin and Mass Crowd then drive the cars and people.',
+        images: [cbDowntown]
+      },
+      {
+        title: 'Lots & Buildings',
+        content: 'Blocks are inset from the roads, given raised sidewalks and rolled as buildings, park or parking. Building blocks are split recursively along their longest side into lots, and each lot gets a building made from a modular facade kit. Buildings get taller toward the city centre.',
+        images: [cbOrbit],
+        code: `	const FVector2d U = LongestEdgeDir(Poly);
+	const FVector2d V(-U.Y, U.X);
+	double UMin = DBL_MAX, UMax = -DBL_MAX, VMin = DBL_MAX, VMax = -DBL_MAX;
+	for (const FVector2d& P : Poly)
+	{
+		UMin = FMath::Min(UMin, P.Dot(U)); UMax = FMath::Max(UMax, P.Dot(U));
+		VMin = FMath::Min(VMin, P.Dot(V)); VMax = FMath::Max(VMax, P.Dot(V));
+	}
+	const double LenU = UMax - UMin;
+	const double LenV = VMax - VMin;
+	const double MaxLot = Rand.FRandRange(LotSize.X, FMath::Max(LotSize.X, LotSize.Y));
+	if (Depth > 10 || (LenU <= MaxLot && LenV <= MaxLot))
+	{
+		Lots.Add(Poly);
+		return;
+	}
+	const bool bCutU = LenU >= LenV;
+	const FVector2d Axis = bCutU ? U : V;
+	const double Cut = (bCutU ? UMin : VMin) + (bCutU ? LenU : LenV) * Rand.FRandRange(0.35f, 0.65f);
+	Split(ClipHalfPlane(Poly, Axis * Cut, Axis), Depth + 1);
+	Split(ClipHalfPlane(Poly, Axis * Cut, -Axis), Depth + 1);
+};`
+      },
+      {
+        title: 'Rendering Performance',
+        content: 'Every mesh goes into hierarchical instanced meshes that are built once after generation. Small details like trims and pillars are distance-culled, tree shadows and wind settings are tuned, and facade pieces are left out of Lumen and the distance field, with one invisible proxy box per building standing in for them.',
+        code: `const bool bIsDetail = BuildingStyles.ContainsByPredicate([Mesh](const FCityBuildingStyle& S) { return Mesh == S.TopTrimMesh || Mesh == S.CornerMesh; });
+if (Mesh == TreeMesh)
+{
+	// Same cost settings as the PCG park trees: swaying leaves must not re-render the shadow cache every frame.
+	Instances->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Rigid;
+	Instances->WorldPositionOffsetDisableDistance = 2500;
+	Instances->bVisibleInRayTracing = false;
+	Instances->bAffectDistanceFieldLighting = false;
+	Instances->bAffectDynamicIndirectLighting = false;
+}
+if (DetailCullDistance > 0.0f && bIsDetail)
+{
+	Instances->SetCullDistances(DetailCullDistance * 0.8f, DetailCullDistance); // trims and pillars only, walls stay visible
+}
+const bool bIsFacade = BuildingStyles.ContainsByPredicate([Mesh](const FCityBuildingStyle& S)
+{
+	return Mesh == S.WallMesh || Mesh == S.GroundFloorMesh || Mesh == S.TopTrimMesh || Mesh == S.CornerMesh;
+});
+if (bIsFacade && bUseLumenBuildingProxies)
+{
+	// The per-building proxy boxes stand in for these pieces in Lumen's surface cache and the distance field.
+	Instances->bAffectDynamicIndirectLighting = false;
+	Instances->bAffectDistanceFieldLighting = false;
+}`
+      }
+    ]
+  },
+  {
     id: 'plora',
     title: 'Plora',
     description: 'Plora is an endless-diver game where you pilot a repair drone to try to keep your spaceship-turned-submarine fueled and in good repair while you explore the depths of the ocean planet.',
@@ -2250,6 +2397,95 @@ transform.Translate(movement * speed * Time.deltaTime);`
       {
         title: 'Camera Prototyping (Camera Controller)',
         content: 'I created the initial camera controller to establish the game\'s top-down perspective. I iterated on angle and distance to find the sweet spot between visual clarity and atmosphere.'
+      }
+    ]
+  },
+  {
+    id: 'acorn-crown',
+    title: 'The Acorn Crown',
+    description: 'A cozy two-player co-op adventure without killing. A tiny knight and a big tree-heir need each other\'s abilities to cross the world and heal it from a spreading corruption.',
+    contributionSummary: 'Solo project – PCG biomes and road and settlement tools, stylized materials, co-op carry and launch, network-predicted movement',
+    image: coopHero,
+    homeImage: coopHeader,
+    time: 'In Progress',
+    engine: 'Unreal Engine 5.8',
+    language: 'C++ & Blueprint',
+    versionControl: 'GitHub',
+    gallery: [coopHeader, coopPainted, coopShowcase, coopStreet],
+    contributions: [
+      'PCG biome regions with baked and runtime layers',
+      'PCG road and settlement tools',
+      'Stylized master materials',
+      'Co-op carry and Bark-Cannon launch',
+      'Network-predicted glide and rope swing',
+      'Co-op corruption cleansing that regenerates PCG'
+    ],
+    techOverview: 'A two-player co-op game in Unreal Engine 5.8 using PCG, the Gameplay Ability System, StateTree and World Partition. Pip, the small knight, glides, grapples, swings and shoots a fruit slingshot. Aldwyn, the big tree-heir, carries Pip, fires him from his Bark-Cannon arm and moves heavy objects. Players avoid corrupted creatures instead of fighting them, and cleanse corruption hearts together to heal the area. So far it is a playable mechanics prototype with a large set of world-building tools; the trees and rocks come from asset packs, while the materials, tools and gameplay code are mine.',
+    deepDives: [
+      {
+        title: 'PCG Biome Regions',
+        content: 'A biome region drives shared PCG graphs: a baked, partitioned layer for trees and rocks and runtime layers for grass, corruption and wildlife. Each biome is a data asset of parameter overrides. When a road or village is moved, only the forest cells it touches are regenerated, so trees grow back where it used to be.',
+        images: [coopHeader]
+      },
+      {
+        title: 'PCG Road & Settlement Tools',
+        content: 'Roads are splines that bend a road surface and place roadside props in noise-based clumps, with lamps and markers at a steady rhythm, while the forest keeps a clear corridor that scales with the road width. For settlements you draw street and boundary splines and PCG cuts the area into lots and builds modular houses. These tools are built with PCG graphs and Blueprints.',
+        images: [coopSettlement, coopStreet]
+      },
+      {
+        title: 'Stylized Materials',
+        content: 'Two master materials, one for surfaces and one for foliage, with one material function per feature, and a material parameter collection for global wind, distance fade and corruption spheres. Recipe instances keep the number of shader variants low. I also made hand-painted tiling textures and an animated painted sky with cloud shadows.',
+        images: [coopPainted, coopRecipes]
+      },
+      {
+        title: 'Co-op Carry & Bark-Cannon',
+        content: 'Carrying is split into replicated carrier and rider components with shoulder and hand modes. The launcher component charges the cannon, slows Aldwyn while aiming, shows a predicted aim arc made of instanced beads and fires Pip with recoil. Gameplay Abilities in Blueprint drive it.'
+      },
+      {
+        title: 'Glide, Swing & Cleansing',
+        content: 'Pip\'s movement component adds network-predicted gliding through a custom saved move, and a custom pendulum mode for swinging on a rope. Corruption hearts are replicated actors that both players cleanse together; when one flips between corrupted and cleansed, the runtime PCG cells around it regenerate so the area visibly heals.'
+      }
+    ]
+  },
+  {
+    id: 'our-attic',
+    title: 'Our Attic',
+    description: 'A cozy local split-screen co-op game where two people clear out an attic full of shared memories. Each secretly writes a memory for every object, then both are revealed side by side.',
+    contributionSummary: 'Solo project – write-blind and reveal turns, secret bin sorting, real-date daily boxes and weekly cycle, save/load',
+    image: oaAttic,
+    homeImage: oaAttic,
+    time: 'In Progress',
+    engine: 'Unreal Engine 5.8',
+    language: 'C++ & Blueprint',
+    versionControl: 'GitHub',
+    gallery: [oaWeekOver, oaDailyBox],
+    contributions: [
+      'Write-blind and reveal turns in split screen',
+      'Secret bin picks with an agreement reveal',
+      'Real-date daily box and weekly cycle',
+      'End-of-week lanterns, gifts and notes',
+      'Save/load and memory book',
+      'Per-player focus outline'
+    ],
+    techOverview: 'An early prototype in Unreal Engine 5.8 that I started in December 2026. Boxes of everyday objects arrive once a week and one box moves to the middle of the attic each real day. For each item the players take turns writing a memory while the other half of the screen is covered, then both memories are revealed. Each player then secretly picks a bin (Keep, Let go, Repair, Pass on or Someday) and writes why. At the end of the week, let-go items become lanterns, passed-on items become gifts, and the pages go into a memory book. The core systems are C++, and box contents and tuning live in Data Tables and Blueprints. The art is still placeholder.',
+    deepDives: [
+      {
+        title: 'Write-blind & Reveal',
+        content: 'A world subsystem runs the turns as a small state machine: cover, writing, reveal. The covered player confirms that their eyes are closed before the writer\'s card unlocks, and each player\'s widget is only added to their own half of the split screen. An empty memory is saved as "skipped".'
+      },
+      {
+        title: 'Secret Bin Sorting',
+        content: 'Players take turns aiming at the bin wall and picking a crate, with a press-twice confirm, and full bins reject the pick. Then the game reveals whether they chose the same bin, and both write why.',
+        images: [oaAttic]
+      },
+      {
+        title: 'Daily Box & Weekly Cycle',
+        content: 'The game uses the real date: one box slides out each day, and every player has to press ready before it opens. After seven days the week ends, never in the middle of a session. Bins are resolved, let-go items become lanterns to release, passed-on items become gifts, and the week\'s pages go into the memory book. Progress is stored in a SaveGame.',
+        images: [oaDailyBox, oaWeekOver]
+      },
+      {
+        title: 'Per-player Focus Outline',
+        content: 'Each player has a bit in the custom-depth stencil, so the outline material on each camera only highlights what that player is looking at, even when both look at the same object.'
       }
     ]
   },

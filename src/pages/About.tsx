@@ -68,7 +68,7 @@ export const About: React.FC = () => {
 
           {/* Image */}
           <div className="md:w-1/3 flex justify-center md:justify-end">
-            <div className="w-full max-w-sm rounded-lg border-4 border-dark-brown dark:border-soft-white overflow-hidden shadow-2xl">
+            <div className="w-full max-w-sm rounded-lg border-4 border-dark-brown dark:border-soft-white overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300">
               <img src={profileAboutNew} alt="Birkan Ates" className="w-full h-full object-cover" />
             </div>
           </div>

@@ -8,8 +8,11 @@ const projects = [
   { name: 'Queens Rush', path: '/projects/queens-rush' },
   { name: 'Whisper of Seasons', path: '/projects/whisper-of-seasons' },
   { name: 'Tower Defence', path: '/projects/tower-defence' },
+  { name: 'City Generator', path: '/projects/city-builder' },
   { name: 'Plora', path: '/projects/plora' },
   { name: 'Daggerbound', path: '/projects/daggerbound' },
+  { name: 'The Acorn Crown', path: '/projects/acorn-crown' },
+  { name: 'Our Attic', path: '/projects/our-attic' },
   { name: 'Rogue Card', path: '/projects/rogue-card' },
 ];
 
