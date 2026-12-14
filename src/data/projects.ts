@@ -35,7 +35,9 @@ import daggerboundGallery3 from '../assets/images/daggerbound-gallery-3.png';
 import daggerboundGallery4 from '../assets/images/daggerbound-gallery-4.png';
 import daggerboundHeader from '../assets/images/daggerbound-header.png';
 import daggerboundHomeImg from '../assets/images/daggerbound-home.png';
-import darkswarmImg from '../assets/images/darkswarm-header.svg';
+// Official DarkSwarm store images, served from Steam (app 2303200).
+const darkswarmSteam = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2303200';
+const darkswarmScreenshot = (id: string) => `${darkswarmSteam}/${id}/ss_${id}.1920x1080.jpg`;
 
 export interface Project {
   id: string;
@@ -75,7 +77,16 @@ export const projectsData: Project[] = [
     title: 'DarkSwarm',
     description: 'DarkSwarm is a co-op multiplayer shooter by Bitfire Games. I worked on it as a gameplay programming intern while the game went through its closed alpha milestones.',
     contributionSummary: 'Gameplay Programming Intern at Bitfire Games – Aiming, revive and respawn, extraction, enemy special attacks, Steam invites',
-    image: darkswarmImg,
+    image: `${darkswarmSteam}/library_hero.jpg`,
+    homeImage: `${darkswarmSteam}/capsule_616x353.jpg`,
+    gallery: [
+      darkswarmScreenshot('e4100f040b63c803d377ada32f3bddbcda4d39f7'),
+      darkswarmScreenshot('989f3027672a9ee2f0c83a79e5a74156e1d82060'),
+      darkswarmScreenshot('a211e42b68645c22c08831ac25838cb4ded8aad6'),
+      darkswarmScreenshot('408cfedd80a1c00de7d14f3db5f9bd09e46d137d'),
+      darkswarmScreenshot('3939b913779f381b072efaeafa6b9ac9288faffe'),
+      darkswarmScreenshot('022c67cb7a918d896199eae824d11cc25aacdec5'),
+    ],
     time: '7 months',
     engine: 'Unreal Engine 5',
     language: 'C++ & Blueprint',
@@ -84,7 +95,7 @@ export const projectsData: Project[] = [
       company: 'Bitfire Games',
       role: 'Gameplay Programming Intern',
       period: 'May 2026 – December 2026',
-      note: 'This was my internship. I worked in a team of around 20 developers on a commercial game. The source code and unreleased content belong to the studio, so this page describes my work without showing code.'
+      note: 'This was my internship. I worked in a team of around 20 developers on a commercial game. The source code and unreleased content belong to the studio, so this page describes my work without showing code. Images are the official DarkSwarm store images, © Bitfire Games.'
     },
     contributions: [
       'Aiming and aim assist',
