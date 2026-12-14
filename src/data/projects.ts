@@ -87,10 +87,10 @@ export const projectsData: Project[] = [
       darkswarmScreenshot('3939b913779f381b072efaeafa6b9ac9288faffe'),
       darkswarmScreenshot('022c67cb7a918d896199eae824d11cc25aacdec5'),
     ],
-    time: '7 months',
+    time: '8 months',
     engine: 'Unreal Engine 5',
     language: 'C++ & Blueprint',
-    versionControl: 'Git (Bitbucket)',
+    versionControl: 'Git (Fork)',
     internship: {
       company: 'Bitfire Games',
       role: 'Gameplay Programming Intern',
@@ -106,10 +106,9 @@ export const projectsData: Project[] = [
       'Reactor Shield objective and level tools',
       'Steam friend invites',
       'Skill tree perks and player attributes (GAS)',
-      'Debug tools, console commands and editor tools',
-      '349 commits, about 27,300 lines of C++ added'
+      'Debug tools, console commands and editor tools'
     ],
-    techOverview: 'Built in Unreal Engine 5 with C++ for gameplay systems and Blueprints for content. Almost everything I built had to work in multiplayer, on both the host and the clients, and had to hold up when players joined late or left in the middle of a mission. I started with small bug fixes and the player bleed-out system, and over seven months moved on to larger features that I carried from first version to playtested result. I used the Gameplay Ability System, StateTree for enemy AI, subsystems and events to connect systems, and data assets so designers could tune the game without a programmer.',
+    techOverview: 'Built in Unreal Engine 5 with C++ for gameplay systems and Blueprints for content. Almost everything I built had to work in multiplayer, on both the host and the clients, and had to hold up when players joined late or left in the middle of a mission. I started with small bug fixes and the player bleed-out system, and over eight months moved on to larger features that I carried from first version to playtested result. I used the Gameplay Ability System, StateTree for enemy AI, subsystems and events to connect systems, and data assets so designers could tune the game without a programmer.',
     deepDives: [
       {
         title: 'Aiming and Aim Assist',
