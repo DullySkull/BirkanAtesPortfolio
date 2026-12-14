@@ -37,19 +37,19 @@ const DeepDiveItem: React.FC<{ dive: { title: string; content: string; code?: st
               <>
                 <button 
                   onClick={prevImage}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white rounded-full hover:bg-forest-green transition-colors opacity-0 group-hover:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white rounded-full hover:bg-forest-green transition-colors opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                   aria-label="Previous image"
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button 
                   onClick={nextImage}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white rounded-full hover:bg-forest-green transition-colors opacity-0 group-hover:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white rounded-full hover:bg-forest-green transition-colors opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                   aria-label="Next image"
                 >
                   <ChevronRight size={20} />
                 </button>
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1" aria-hidden="true">
                   {dive.images.map((_, idx) => (
                     <div 
                       key={idx}
@@ -67,6 +67,7 @@ const DeepDiveItem: React.FC<{ dive: { title: string; content: string; code?: st
         <div className="mt-4">
           <button 
             onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
             className="flex items-center gap-2 text-sm font-bold uppercase text-dark-brown dark:text-soft-white hover:text-muted-gold dark:hover:text-desaturated-purple transition-colors"
           >
             {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -74,7 +75,7 @@ const DeepDiveItem: React.FC<{ dive: { title: string; content: string; code?: st
           </button>
           
           {isOpen && (
-            <pre className="mt-4 bg-dark-brown text-parchment p-4 rounded-sm overflow-x-auto text-sm font-mono shadow-inner animate-in fade-in slide-in-from-top-2 duration-300">
+            <pre className="mt-4 bg-dark-brown text-parchment p-4 rounded-sm overflow-x-auto text-sm font-mono shadow-inner">
               <code>{dive.code}</code>
             </pre>
           )}
@@ -101,7 +102,7 @@ export const ProjectDetail: React.FC = () => {
           alt={project.title} 
           className={`w-full h-full object-cover ${project.id === 'whisper-of-seasons' ? 'object-bottom' : 'object-center'}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-parchment dark:from-midnight-blue via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
         
         <div className="absolute bottom-0 left-0 w-full p-8 container mx-auto">
           <Link to="/" className="inline-flex items-center gap-2 text-white mb-4 hover:text-muted-gold transition-colors font-bold uppercase text-sm bg-black/50 px-3 py-1 rounded-sm backdrop-blur-sm">
@@ -147,11 +148,11 @@ export const ProjectDetail: React.FC = () => {
                 <h2 className="text-2xl font-bold font-heading mb-6 uppercase text-dark-brown dark:text-soft-white border-b-4 border-muted-gold dark:border-desaturated-purple pb-2 inline-block">
                   Gallery
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {project.gallery.map((img, index) => (
-                    <div key={index} className="rounded-sm overflow-hidden border-2 border-dark-brown dark:border-soft-white shadow-md hover:scale-105 transition-transform duration-300 cursor-pointer">
-                      <img src={img} alt={`${project.title} screenshot ${index + 1}`} className="w-full h-32 object-cover" />
-                    </div>
+                    <a key={index} href={img} target="_blank" rel="noopener noreferrer" className="block rounded-sm overflow-hidden border-2 border-dark-brown dark:border-soft-white shadow-md hover:border-muted-gold dark:hover:border-desaturated-purple transition-colors" aria-label={`Open ${project.title} screenshot ${index + 1} full size`}>
+                      <img src={img} alt={`${project.title} screenshot ${index + 1}`} loading="lazy" className="w-full aspect-video object-cover bg-black/40" />
+                    </a>
                   ))}
                 </div>
               </section>

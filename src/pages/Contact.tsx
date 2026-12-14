@@ -8,12 +8,11 @@ export const Contact: React.FC = () => {
         Get In Touch
       </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full">
+      <div className="max-w-xl w-full">
         {/* Contact Info */}
         <div className="bg-parchment dark:bg-midnight-blue border-4 border-dark-brown dark:border-soft-white p-8 rounded-sm shadow-lg flex flex-col justify-center space-y-8">
-          <p className="text-lg opacity-90 text-center md:text-left">
-            I'm currently open to new opportunities in gameplay programming and game development. 
-            Whether you have a question or just want to say hi, I'll try my best to get back to you!
+          <p className="text-lg opacity-90">
+            I'm looking for junior gameplay, AI or tools programming roles. Email is the fastest way to reach me.
           </p>
           
           <div className="space-y-6">
@@ -54,16 +53,6 @@ export const Contact: React.FC = () => {
           </div>
         </div>
 
-        {/* Decorative / Form Placeholder */}
-        <div className="bg-dark-brown dark:bg-soft-white p-1 rounded-sm shadow-lg">
-          <div className="bg-parchment dark:bg-midnight-blue h-full w-full border-2 border-dashed border-dark-brown/30 dark:border-soft-white/30 p-8 flex flex-col items-center justify-center text-center">
-            <Mail size={64} className="text-muted-gold dark:text-desaturated-purple mb-6 opacity-50" />
-            <h3 className="text-2xl font-bold font-heading uppercase mb-2">Send a Message</h3>
-            <p className="opacity-70">
-              (Contact form integration coming soon)
-            </p>
-          </div>
-        </div>
       </div>
     </div>
   );

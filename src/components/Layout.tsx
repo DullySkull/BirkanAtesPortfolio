@@ -35,24 +35,30 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Link to="/" className="hover:text-muted-gold dark:hover:text-desaturated-purple font-bold uppercase transition-colors">Home</Link>
             <Link to="/about" className="hover:text-muted-gold dark:hover:text-desaturated-purple font-bold uppercase transition-colors">About</Link>
             
-            <div className="relative group">
+            <div
+              className="relative group"
+              onMouseLeave={() => setIsProjectDropdownOpen(false)}
+              onKeyDown={(e) => e.key === 'Escape' && setIsProjectDropdownOpen(false)}
+            >
               <button 
-                className="flex items-center hover:text-muted-gold dark:hover:text-desaturated-purple font-bold uppercase transition-colors focus:outline-none"
-                onMouseEnter={() => setIsProjectDropdownOpen(true)}
+                className="flex items-center hover:text-muted-gold dark:hover:text-desaturated-purple font-bold uppercase transition-colors"
+                aria-haspopup="true"
+                aria-expanded={isProjectDropdownOpen}
                 onClick={() => setIsProjectDropdownOpen(!isProjectDropdownOpen)}
               >
                 Projects <ChevronDown size={16} className="ml-1" />
               </button>
               
-              {/* Dropdown */}
+              {/* Dropdown: hover on desktop, click or keyboard everywhere */}
               <div 
-                className="absolute left-0 pt-2 w-56 hidden group-hover:block hover:block"
+                className={`absolute left-0 pt-2 w-56 group-hover:block ${isProjectDropdownOpen ? 'block' : 'hidden'}`}
               >
                 <div className="bg-parchment dark:bg-midnight-blue border-2 border-dark-brown dark:border-soft-white shadow-xl rounded-sm overflow-hidden">
                   {projects.map((project) => (
                     <Link 
                       key={project.name}
                       to={project.path}
+                      onClick={() => setIsProjectDropdownOpen(false)}
                       className="block px-4 py-2 hover:bg-muted-gold dark:hover:bg-desaturated-purple hover:text-white transition-colors text-sm font-bold uppercase"
                     >
                       {project.name}
@@ -69,7 +75,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-4">
             <ThemeToggle />
-            <button onClick={toggleMenu} className="p-2">
+            <button onClick={toggleMenu} className="p-2" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen}>
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -107,7 +113,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Footer */}
       <footer className="bg-parchment dark:bg-midnight-blue border-t-4 border-dark-brown dark:border-soft-white py-8 mt-auto relative overflow-hidden">
-        {/* Subtle pixel art decoration could go here */}
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">
             <h3 className="font-heading text-lg mb-2">Birkan Ates</h3>
@@ -115,16 +120,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
           
           <div className="flex space-x-6">
-            <a href="https://www.linkedin.com/in/birkan-ates-b5a40b2ab/" target="_blank" rel="noopener noreferrer" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
+            <a href="https://www.linkedin.com/in/birkan-ates-b5a40b2ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Linkedin size={20} />
             </a>
-            <a href="https://github.com/DullySkull" target="_blank" rel="noopener noreferrer" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
+            <a href="https://github.com/DullySkull" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Github size={20} />
             </a>
-            <a href="https://itch.io/profile/dullyskull" target="_blank" rel="noopener noreferrer" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
+            <a href="https://itch.io/profile/dullyskull" target="_blank" rel="noopener noreferrer" aria-label="Itch.io" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Gamepad2 size={20} />
             </a>
-            <a href="mailto:Billy.ates@hotmail.com" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
+            <a href="mailto:Billy.ates@hotmail.com" aria-label="Email" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Mail size={20} />
             </a>
           </div>

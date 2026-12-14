@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Github, Mail, Layers } from 'lucide-react';
+import { Download, Layers } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { projectsData } from '../data/projects';
 
@@ -20,8 +20,8 @@ export const Home: React.FC = () => {
       <section className="relative min-h-[600px] flex items-center justify-center overflow-hidden py-20">
         {/* Backgrounds */}
         <div className="absolute inset-0 z-0">
-          <img src={bgDay} alt="Day Background" className="w-full h-full object-cover dark:hidden" />
-          <img src={bgNight} alt="Night Background" className="w-full h-full object-cover hidden dark:block" />
+          <img src={bgDay} alt="" className="w-full h-full object-cover dark:hidden" />
+          <img src={bgNight} alt="" className="w-full h-full object-cover hidden dark:block" />
           <div className="absolute inset-0 bg-parchment/80 dark:bg-midnight-blue/80 backdrop-blur-[2px]" />
         </div>
 
@@ -36,13 +36,12 @@ export const Home: React.FC = () => {
             </h2>
             <div className="text-base md:text-lg mb-10 font-medium opacity-90 max-w-xl space-y-4">
               <p>
-                <strong>Gameplay Programmer specializing in Unreal Engine (C++)</strong>
+                I spent eight months as a gameplay programming intern at Bitfire Games on{' '}
+                <Link to="/projects/darkswarm" className="font-bold underline underline-offset-4 decoration-2 hover:text-muted-gold dark:hover:text-desaturated-purple">DarkSwarm</Link>,
+                a co-op shooter on Steam. I built aiming, revive and respawn, extraction, enemy special attacks and Steam invites in Unreal Engine 5 and C++.
               </p>
               <p>
-                I focus on <strong>AI behaviors, procedural systems, and gameplay mechanics.</strong>
-              </p>
-              <p>
-                Currently a second-year student at Futuregames, with hands-on experience building scalable gameplay systems in Unreal and C++.
+                I study game programming at Futuregames and focus on AI behaviours, procedural systems and gameplay tools.
               </p>
             </div>
 
@@ -52,22 +51,16 @@ export const Home: React.FC = () => {
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 className="px-8 py-3 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue font-bold uppercase rounded-sm hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors flex items-center gap-2 shadow-lg cursor-pointer"
               >
-                <Layers size={20} /> Projects
+                <Layers size={20} /> See my projects
               </button>
-              <a href="https://github.com/DullySkull" target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-transparent border-4 border-dark-brown dark:border-soft-white text-dark-brown dark:text-soft-white font-bold uppercase rounded-sm hover:bg-dark-brown hover:text-parchment dark:hover:bg-soft-white dark:hover:text-midnight-blue transition-colors flex items-center gap-2">
-                <Github size={20} /> GitHub
-              </a>
-              <a href={cvFile} download="Birkans_CV.pdf" className="px-8 py-3 bg-forest-green dark:bg-desaturated-purple text-white font-bold uppercase rounded-sm hover:brightness-110 transition-colors flex items-center gap-2 shadow-lg">
+              <a href={cvFile} download="Birkans_CV.pdf" className="px-8 py-3 bg-transparent border-4 border-dark-brown dark:border-soft-white text-dark-brown dark:text-soft-white font-bold uppercase rounded-sm hover:bg-dark-brown hover:text-parchment dark:hover:bg-soft-white dark:hover:text-midnight-blue transition-colors flex items-center gap-2">
                 <Download size={20} /> Download CV
               </a>
-              <Link to="/contact" className="px-8 py-3 bg-transparent border-4 border-forest-green dark:border-desaturated-purple text-forest-green dark:text-desaturated-purple font-bold uppercase rounded-sm hover:bg-forest-green hover:text-white dark:hover:bg-desaturated-purple dark:hover:text-white transition-colors flex items-center gap-2">
-                <Mail size={20} /> Contact
-              </Link>
             </div>
           </div>
 
           <div className="md:w-1/3 flex justify-center">
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border-4 border-dark-brown dark:border-soft-white shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border-4 border-dark-brown dark:border-soft-white shadow-2xl">
               <img src={profilePic} alt="Birkan Ates" className="w-full h-full object-cover" />
             </div>
           </div>
