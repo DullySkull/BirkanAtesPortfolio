@@ -132,7 +132,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <a href="https://itch.io/profile/dullyskull" target="_blank" rel="noopener noreferrer" aria-label="Itch.io" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Gamepad2 size={20} />
             </a>
-            <a href="mailto:Billy.ates@hotmail.com" aria-label="Email" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
+            <a href="mailto:BillyAtes.Freelance@hotmail.com" aria-label="Email" className="p-2 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded hover:bg-muted-gold dark:hover:bg-desaturated-purple transition-colors">
               <Mail size={20} />
             </a>
           </div>

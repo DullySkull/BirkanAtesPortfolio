@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { SkillIcon } from '../components/SkillIcon';
 import { Code, Terminal, Cpu, Database, Layers, PenTool, Gamepad as GamepadIcon, Brain as BrainIcon, Dices as DiceIcon, GitBranch as GitBranchIcon } from 'lucide-react';
 import profileAboutNew from '../assets/images/profile-about-new.webp';
@@ -31,37 +32,37 @@ export const About: React.FC = () => {
                 I mainly work in <strong>Unreal Engine with C++</strong>, where I build:
               </p>
               <ul className="list-disc list-inside space-y-1 ml-2">
-                <li>AI behaviour systems (StateTree, state machines, decision logic)</li>
-                <li>Pathfinding and navigation solutions</li>
-                <li>Procedural generation tools and systems</li>
-                <li>Core gameplay mechanics and supporting tools</li>
+                <li><strong>AI behaviour systems</strong> (StateTree, state machines, decision logic)</li>
+                <li><strong>Pathfinding and navigation</strong> solutions</li>
+                <li><strong>Procedural generation</strong> tools and systems</li>
+                <li><strong>Core gameplay mechanics</strong> and supporting tools</li>
               </ul>
               <p className="mt-2">
-                I enjoy working close to the engine layer, designing systems that are easy to extend, debug, and iterate on throughout development.
+                I enjoy working <strong>close to the engine layer</strong>, designing systems that are <strong>easy to extend, debug, and iterate on</strong> throughout development.
               </p>
             </div>
 
             <div>
               <h3 className="text-xl font-bold uppercase mb-2 text-forest-green dark:text-moonlight-blue">How I approach programming</h3>
               <p>
-                I like breaking big gameplay problems into small, clear systems, whether that's AI decision-making, procedural environments or tools, and keeping that code readable as the project grows.
+                I like breaking big gameplay problems into <strong>small, clear systems</strong>, whether that's AI decision-making, procedural environments or tools, and keeping that code <strong>readable</strong> as the project grows.
               </p>
             </div>
 
             <div>
               <h3 className="text-xl font-bold uppercase mb-2 text-forest-green dark:text-moonlight-blue">Background & flexibility</h3>
               <p>
-                I’ve been coding in C# since 2018, and later challenged myself by transitioning into Unreal Engine and C++ at Futuregames. This shift gave me a strong understanding of Unreal’s architecture and modern gameplay programming practices.
+                I’ve been coding in <strong>C# since 2018</strong>, and later challenged myself by transitioning into <strong>Unreal Engine and C++ at Futuregames</strong>. This shift gave me a strong understanding of Unreal’s architecture and modern gameplay programming practices.
               </p>
               <p className="mt-2">
-                Alongside Unreal, I also have experience working in Unity (C#) for rapid prototyping and smaller projects, giving me flexibility across engines and workflows.
+                Alongside Unreal, I also have experience working in <strong>Unity (C#)</strong> for rapid prototyping and smaller projects, giving me <strong>flexibility across engines</strong> and workflows.
               </p>
             </div>
 
             <div>
               <h3 className="text-xl font-bold uppercase mb-2 text-forest-green dark:text-moonlight-blue">Looking ahead</h3>
               <p>
-                I’m looking for junior or intern game programmer roles in AI, gameplay or tools programming.
+                I’m taking on <strong>freelance work</strong> and happy to help studios and indie teams with <strong>AI, gameplay or tools programming</strong> in Unreal and C++. Whether you need a new system built, an existing one fixed or an extra programmer for a milestone, <Link to="/contact" className="font-bold underline underline-offset-4 decoration-2 hover:text-muted-gold dark:hover:text-desaturated-purple">get in touch</Link>.
               </p>
             </div>
           </div>

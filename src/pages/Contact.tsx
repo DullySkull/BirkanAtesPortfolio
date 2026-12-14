@@ -12,15 +12,15 @@ export const Contact: React.FC = () => {
         {/* Contact Info */}
         <div className="bg-parchment dark:bg-midnight-blue border-4 border-dark-brown dark:border-soft-white p-8 rounded-sm shadow-lg flex flex-col justify-center space-y-8">
           <p className="text-lg opacity-90">
-            I'm looking for junior gameplay, AI or tools programming roles. Email is the fastest way to reach me.
+            I'm available for freelance work in gameplay, AI and tools programming. Tell me about your project. Email is the fastest way to reach me.
           </p>
           
           <div className="space-y-6">
-            <a href="mailto:Billy.ates@hotmail.com" className="flex items-center gap-4 text-xl font-bold hover:text-muted-gold dark:hover:text-desaturated-purple transition-colors group">
+            <a href="mailto:BillyAtes.Freelance@hotmail.com" className="flex items-center gap-4 text-xl font-bold hover:text-muted-gold dark:hover:text-desaturated-purple transition-colors group">
               <div className="p-3 bg-dark-brown dark:bg-soft-white text-parchment dark:text-midnight-blue rounded-full group-hover:scale-110 transition-transform">
                 <Mail size={24} />
               </div>
-              <span>Billy.ates@hotmail.com</span>
+              <span>BillyAtes.Freelance@hotmail.com</span>
             </a>
             
             <a href="https://www.linkedin.com/in/birkan-ates-b5a40b2ab/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-xl font-bold hover:text-muted-gold dark:hover:text-desaturated-purple transition-colors group">
